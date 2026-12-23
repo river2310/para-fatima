@@ -651,6 +651,18 @@
         modalBackdrop.hidden = true;
     }
 
+    function openIntroModal() {
+        if (!CONFIG.introModal) return;
+        openModal({
+            iconId: 'icon-goal',
+            tag: CONFIG.introModal.tag,
+            title: CONFIG.introModal.heading,
+            body: CONFIG.introModal.message,
+            primaryText: CONFIG.introModal.buttonText || 'Comenzar',
+            onPrimary: () => unlockMusicOnFirstInteraction(),
+        });
+    }
+
     function openCollectibleModal(item) {
         openModal({
             iconId: `icon-${item.id}`,
@@ -687,7 +699,7 @@
     }
 
     // Inicializa o reinicia partida
-    function startNewGame(seed) {
+    function startNewGame(seed, showIntro = false) {
         currentSeed = seed;
         cols = ensureOdd(CONFIG.cols || 15);
         rows = ensureOdd(CONFIG.rows || 15);
@@ -708,6 +720,10 @@
         buildSprites();
         renderHud();
         resizeCanvas();
+
+        if (showIntro) {
+            openIntroModal();
+        }
     }
 
     // Eventos de teclado
@@ -812,6 +828,7 @@
     modalBackdrop.addEventListener('click', (e) => {
         if (e.target === modalBackdrop && !hasWon) {
             closeModal();
+            unlockMusicOnFirstInteraction();
         }
     });
 
@@ -823,6 +840,6 @@
     subtitleEl.textContent = CONFIG.subtitle;
     updateMusicButtonUI();
     initSkyStars();
-    startNewGame(currentSeed);
+    startNewGame(currentSeed, true);
     requestAnimationFrame(tick);
 })();
