@@ -231,6 +231,27 @@ body {
     transform: scale(0.94);
 }
 
+.icon-btn--music {
+    width: auto;
+    padding: 0 13px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.icon-btn--music.is-playing {
+    border-color: rgba(232, 188, 132, 0.58);
+    background: linear-gradient(135deg, rgba(157, 44, 67, 0.28), rgba(232, 188, 132, 0.14));
+    box-shadow: 0 0 16px rgba(232, 188, 132, 0.18);
+}
+
+.music-btn-label {
+    letter-spacing: 0.02em;
+}
+
 /* HUD de coleccionables */
 .hud {
     width: 100%;
