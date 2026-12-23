@@ -12,6 +12,15 @@ window.MAZE_CONFIG = {
     // Semilla fija para mantener el mismo laberinto (null para aleatorio)
     seed: 202604,
 
+    // Música de fondo:
+    // Si dejas customMusicUrl en null, sonará la melodía romántica de piano integrada.
+    // Si más adelante agregas un MP3 propio (ej. './musica.mp3'), colócalo aquí.
+    music: {
+        enabledByDefault: true,
+        volume: 0.42,
+        customMusicUrl: null,
+    },
+
     // Los 2 elementos coleccionables con su ícono SVG y mensaje personalizado
     collectibles: [
         {
@@ -31,7 +40,7 @@ window.MAZE_CONFIG = {
             badgeTitle: 'Lo que no te gusta',
             heading: 'Lo que no te gusta',
             message:
-                'También me interesa conocer ese aspecto de ti, para que no me llegues a odiar.',
+                'También me interesa conocer ese aspecto de ti, para que no me llegues a odiar, y sea todo lo contrario.',
             question: null,
         },
     ],
@@ -47,7 +56,7 @@ window.MAZE_CONFIG = {
     winModal: {
         heading: 'Para Fátima',
         message:
-            'Todo esto porque realmente estoy luchando contra la necesidad de hacerte la mujer más feliz del mundo. Dame la oportunidad de conocerte.',
+            'Todo esto porque realmente estoy luchando contra la necesidad de hacerte la mujer más feliz del mundo, y creo que voy perdiendo jajaj. Es por eso que te pido la oportunidad de conocerte y hacerlo realidad.',
         closingNote: null,
         replayButtonText: 'Volver a recorrerlo',
     },
