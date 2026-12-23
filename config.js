@@ -21,6 +21,15 @@ window.MAZE_CONFIG = {
         customMusicUrl: null,
     },
 
+    // Mensaje inicial antes de comenzar el laberinto
+    introModal: {
+        tag: 'Para Fátima',
+        heading: 'Antes de empezar...',
+        message:
+            'Estuve pensando toda la noche en ti, en lo que me escribiste, que para ser el primero de la fila primero tienes que ganarte el lugar, y pues aquí estoy en el día 2; haciendo mi luchita.',
+        buttonText: 'Comenzar recorrido',
+    },
+
     // Los 2 elementos coleccionables con su ícono SVG y mensaje personalizado
     collectibles: [
         {
