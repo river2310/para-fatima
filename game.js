@@ -17,6 +17,7 @@
     const soundToggleBtn = document.getElementById('soundToggle');
     const soundOnIcon = document.getElementById('soundOnIcon');
     const soundOffIcon = document.getElementById('soundOffIcon');
+    const musicStatusLabel = document.getElementById('musicStatusLabel');
     const newMazeBtn = document.getElementById('newMazeBtn');
 
     // Modal
@@ -44,8 +45,26 @@
     let steps = 0;
     let isModalOpen = false;
     let hasWon = false;
-    let soundEnabled = true;
+    let soundEnabled = CONFIG.music?.enabledByDefault !== false;
     let audioCtx = null;
+    const musicPlayer = window.createRomanticMusicPlayer ? window.createRomanticMusicPlayer(CONFIG.music) : null;
+
+    function updateMusicButtonUI() {
+        soundOnIcon.hidden = !soundEnabled;
+        soundOffIcon.hidden = soundEnabled;
+        const playing = Boolean(musicPlayer && musicPlayer.isPlaying());
+        soundToggleBtn.classList.toggle('is-playing', soundEnabled && playing);
+        if (musicStatusLabel) {
+            musicStatusLabel.textContent = soundEnabled ? (playing ? 'Sonando' : 'Música') : 'Silencio';
+        }
+    }
+
+    function unlockMusicOnFirstInteraction() {
+        if (soundEnabled && musicPlayer && !musicPlayer.isPlaying()) {
+            musicPlayer.ensureStarted();
+            updateMusicButtonUI();
+        }
+    }
 
     // Sprites DOM
     let playerSpriteEl = null;
@@ -518,6 +537,7 @@
 
     // Movimiento del jugador
     function tryMove(dx, dy) {
+        unlockMusicOnFirstInteraction();
         if (isModalOpen) return;
 
         if (dx < 0) player.facing = -1;
@@ -772,9 +792,16 @@
 
     // Botones de barra superior
     soundToggleBtn.addEventListener('click', () => {
+        if (soundEnabled && musicPlayer && !musicPlayer.isPlaying()) {
+            musicPlayer.ensureStarted();
+            updateMusicButtonUI();
+            return;
+        }
         soundEnabled = !soundEnabled;
-        soundOnIcon.hidden = !soundEnabled;
-        soundOffIcon.hidden = soundEnabled;
+        if (musicPlayer) {
+            musicPlayer.setEnabled(soundEnabled);
+        }
+        updateMusicButtonUI();
     });
 
     newMazeBtn.addEventListener('click', () => {
@@ -794,6 +821,7 @@
     document.title = CONFIG.title;
     titleEl.textContent = CONFIG.title;
     subtitleEl.textContent = CONFIG.subtitle;
+    updateMusicButtonUI();
     initSkyStars();
     startNewGame(currentSeed);
     requestAnimationFrame(tick);
