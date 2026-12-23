@@ -1,0 +1,54 @@
+/**
+ * Configuración personalizable del minijuego de laberinto.
+ */
+window.MAZE_CONFIG = {
+    title: 'Para Fátima',
+    subtitle: 'Recorre el laberinto y descubre cada pista antes de llegar a la meta.',
+
+    // Dimensiones del laberinto (números impares >= 9)
+    cols: 15,
+    rows: 15,
+
+    // Semilla fija para mantener el mismo laberinto (null para aleatorio)
+    seed: 202604,
+
+    // Los 2 elementos coleccionables con su ícono SVG y mensaje personalizado
+    collectibles: [
+        {
+            id: 'gustos',
+            label: 'Tus gustos',
+            accentColor: '#e2b46c',
+            badgeTitle: 'Tus gustos',
+            heading: 'Tus gustos',
+            message:
+                'Quiero conocer lo que más te gusta: cuáles son tus flores favoritas, tu comida favorita, qué música te gusta, qué películas te gustan y de qué te gusta hablar.',
+            question: null,
+        },
+        {
+            id: 'no_te_gusta',
+            label: 'Lo que no te gusta',
+            accentColor: '#94a3b8',
+            badgeTitle: 'Lo que no te gusta',
+            heading: 'Lo que no te gusta',
+            message:
+                'También me interesa conocer ese aspecto de ti, para que no me llegues a odiar.',
+            question: null,
+        },
+    ],
+
+    // Mensaje si llega a la meta antes de recoger todos los elementos
+    incompleteGoal: {
+        heading: 'Aún faltan pistas por descubrir',
+        message: 'Antes de llegar a la meta, recoge en el laberinto lo que todavía te falta:',
+        buttonText: 'Seguir explorando',
+    },
+
+    // Mensaje final al llegar a la meta
+    winModal: {
+        heading: 'Para Fátima',
+        message:
+            'Todo esto porque realmente estoy luchando contra la necesidad de hacerte la mujer más feliz del mundo. Dame la oportunidad de conocerte.',
+        closingNote: null,
+        replayButtonText: 'Volver a recorrerlo',
+    },
+};
