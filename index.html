@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Para Fátima</title>
+    <meta name="description" content="Un pequeño recorrido pensado para ti." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Para Fátima" />
+    <meta property="og:description" content="Un pequeño recorrido pensado para ti." />
+    <meta property="og:url" content="https://river2310.github.io/para-fatima/" />
+    <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+    <!-- Fondo nocturno con estrellas y luces cálidas flotantes -->
+    <div class="sky-backdrop" id="skyBackdrop" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--left" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow--right" aria-hidden="true"></div>
+
+    <!-- Definiciones de íconos SVG reutilizables -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <defs>
+            <!-- 1. Tus gustos: flor/corazón en vino profundo y dorado champagne -->
+            <symbol id="icon-gustos" viewBox="0 0 64 64">
+                <defs>
+                    <linearGradient id="grad-gustos-petal" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#e38695" />
+                        <stop offset="50%" stop-color="#a8324a" />
+                        <stop offset="100%" stop-color="#6b182c" />
+                    </linearGradient>
+                    <linearGradient id="grad-gustos-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#fae1b4" />
+                        <stop offset="100%" stop-color="#c99148" />
+                    </linearGradient>
+                </defs>
+                <circle cx="32" cy="32" r="29" fill="rgba(168, 50, 74, 0.16)" stroke="rgba(232, 188, 132, 0.55)" stroke-width="1.8" />
+                <circle cx="32" cy="32" r="24.5" fill="none" stroke="rgba(232, 188, 132, 0.2)" stroke-width="1" />
+                <!-- Flor estilizada de 4 pétalos suaves -->
+                <path
+                    d="M32 14C36.8 18.8 36.8 27.2 32 32C27.2 27.2 27.2 18.8 32 14Z M32 50C27.2 45.2 27.2 36.8 32 32C36.8 36.8 36.8 45.2 32 50Z M14 32C18.8 27.2 27.2 27.2 32 32C27.2 36.8 18.8 36.8 14 32Z M50 32C45.2 36.8 36.8 36.8 32 32C36.8 27.2 45.2 27.2 50 32Z"
+                    fill="url(#grad-gustos-petal)"
+                />
+                <!-- Pétalos diagonales en dorado sutil -->
+                <path
+                    d="M19.5 19.5C24.5 21 29 25.5 32 32C25.5 29 21 24.5 19.5 19.5Z M44.5 19.5C43 24.5 38.5 29 32 32C35 25.5 39.5 21 44.5 19.5Z M44.5 44.5C39.5 43 35 38.5 32 32C38.5 35 43 39.5 44.5 44.5Z M19.5 44.5C21 39.5 25.5 35 32 32C29 38.5 24.5 43 19.5 44.5Z"
+                    fill="url(#grad-gustos-gold)"
+                    opacity="0.85"
+                />
+                <circle cx="32" cy="32" r="4.8" fill="#fff3de" />
+                <circle cx="32" cy="32" r="2.2" fill="#c99148" />
+            </symbol>
+
+            <!-- 2. Lo que no te gusta: nube nocturna con destello ámbar -->
+            <symbol id="icon-no_te_gusta" viewBox="0 0 64 64">
+                <defs>
+                    <linearGradient id="grad-nube" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stop-color="#c4b8cc" />
+                        <stop offset="100%" stop-color="#695c78" />
+                    </linearGradient>
+                </defs>
+                <circle cx="32" cy="32" r="29" fill="rgba(130, 114, 150, 0.16)" stroke="rgba(196, 184, 204, 0.45)" stroke-width="1.8" />
+                <path
+                    d="M22 39H43.5C47.6 39 51 35.8 51 31.8C51 28.2 48.2 25.2 44.6 24.8C43.5 19.6 38.9 16 33.4 16C28.4 16 24.1 19.2 22.6 23.8C17.8 24.3 14 28.3 14 33.1C14 36.5 17.5 39 22 39Z"
+                    fill="url(#grad-nube)"
+                />
+                <path d="M33.5 39L28 47.5H33L30.5 54L39 44.5H33.8L36.2 39Z" fill="#e8bc84" />
+                <line x1="21" y1="43" x2="19" y2="48" stroke="#b6a7c2" stroke-width="2" stroke-linecap="round" />
+                <line x1="44" y1="43" x2="42" y2="48" stroke="#b6a7c2" stroke-width="2" stroke-linecap="round" />
+            </symbol>
+
+            <!-- Jugador: luz cálida tipo vela / luciérnaga dorada -->
+            <symbol id="icon-player" viewBox="0 0 64 64">
+                <defs>
+                    <radialGradient id="grad-player" cx="42%" cy="38%" r="62%">
+                        <stop offset="0%" stop-color="#fffdf5" />
+                        <stop offset="45%" stop-color="#f5d398" />
+                        <stop offset="100%" stop-color="#b97834" />
+                    </radialGradient>
+                </defs>
+                <circle cx="32" cy="32" r="24" fill="rgba(245, 211, 152, 0.18)" stroke="rgba(245, 211, 152, 0.55)" stroke-width="1.6" />
+                <circle cx="32" cy="32" r="15" fill="url(#grad-player)" />
+                <path d="M32 20L34.4 29.6L44 32L34.4 34.4L32 44L29.6 34.4L20 32L29.6 29.6Z" fill="#fffdf7" opacity="0.92" />
+            </symbol>
+
+            <!-- Meta: medallón de lacre vino y dorado con corazón sobrio -->
+            <symbol id="icon-goal" viewBox="0 0 64 64">
+                <defs>
+                    <radialGradient id="grad-seal" cx="38%" cy="32%" r="70%">
+                        <stop offset="0%" stop-color="#c8475e" />
+                        <stop offset="60%" stop-color="#8b1d34" />
+                        <stop offset="100%" stop-color="#540c1d" />
+                    </radialGradient>
+                </defs>
+                <circle cx="32" cy="32" r="28" fill="rgba(232, 188, 132, 0.12)" stroke="rgba(232, 188, 132, 0.62)" stroke-width="1.8" stroke-dasharray="3 3" />
+                <circle cx="32" cy="32" r="21" fill="url(#grad-seal)" stroke="#e8bc84" stroke-width="1.6" />
+                <path
+                    d="M32 43.2C31.4 43.2 30.8 43 30.3 42.6C24.2 37.8 20.5 34.1 20.5 29.2C20.5 25.5 23.4 22.8 26.8 22.8C29 22.8 30.9 23.9 32 25.6C33.1 23.9 35 22.8 37.2 22.8C40.6 22.8 43.5 25.5 43.5 29.2C43.5 34.1 39.8 37.8 33.7 42.6C33.2 43 32.6 43.2 32 43.2Z"
+                    fill="#f8e3be"
+                />
+            </symbol>
+        </defs>
+    </svg>
+
+    <main class="app">
+        <header class="topbar">
+            <div class="title-block">
+                <span class="eyebrow">Un pequeño recorrido</span>
+                <h1 id="gameTitle">Para Fátima</h1>
+                <div class="title-ornament" aria-hidden="true">
+                    <span class="ornament-line"></span>
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor">
+                        <path d="M8 14s-5.5-3.4-5.5-7.4C2.5 4.4 4.2 3 6 3c1.1 0 1.7.6 2 1.2C8.3 3.6 8.9 3 10 3c1.8 0 3.5 1.4 3.5 3.6C13.5 10.6 8 14 8 14z" />
+                    </svg>
+                    <span class="ornament-line"></span>
+                </div>
+                <p id="gameSubtitle">Recorre el laberinto y descubre cada pista antes de llegar a la meta.</p>
+            </div>
+            <div class="topbar-actions">
+                <button id="soundToggle" class="icon-btn" type="button" aria-label="Activar o silenciar sonido" title="Sonido">
+                    <svg id="soundOnIcon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="soundOffIcon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" hidden>
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+                <button id="newMazeBtn" class="icon-btn" type="button" aria-label="Generar nuevo laberinto" title="Nuevo laberinto">
+                    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="23 4 23 10 17 10"></polyline>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- HUD de progreso -->
+        <section class="hud" aria-label="Progreso de descubrimiento">
+            <div class="badges" id="collectibleBadges"></div>
+            <div class="stats">
+                <span class="stat-pill">Pasos: <strong id="stepCount">0</strong></span>
+                <span class="stat-pill" id="goalStatus">Meta: <strong>0/2</strong></span>
+            </div>
+        </section>
+
+        <!-- Escenario del laberinto -->
+        <section class="board-section">
+            <div class="board-frame" id="boardFrame">
+                <canvas id="mazeCanvas" aria-label="Laberinto interactivo"></canvas>
+                <div class="sprite-layer" id="spriteLayer" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- Controles (teclado + D-Pad móvil/ratón) -->
+        <section class="controls-area" aria-label="Controles de movimiento">
+            <p class="controls-hint">Usa las <strong>flechas</strong> o <strong>WASD</strong>, desliza sobre el laberinto o toca los botones.</p>
+            <div class="dpad">
+                <button class="dpad-btn dpad-up" data-dir="up" type="button" aria-label="Mover arriba">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 6l-7 10h14z" /></svg>
+                </button>
+                <button class="dpad-btn dpad-left" data-dir="left" type="button" aria-label="Mover izquierda">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6 12l10-7v14z" /></svg>
+                </button>
+                <button class="dpad-btn dpad-down" data-dir="down" type="button" aria-label="Mover abajo">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 18l7-10H5z" /></svg>
+                </button>
+                <button class="dpad-btn dpad-right" data-dir="right" type="button" aria-label="Mover derecha">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18 12L8 5v14z" /></svg>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal estilo carta nocturna -->
+    <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+        <article class="modal-card" id="modalCard">
+            <div class="modal-icon-wrap" id="modalIconWrap"></div>
+            <span class="modal-tag" id="modalTag"></span>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-divider" aria-hidden="true"></div>
+            <p class="modal-body" id="modalBody"></p>
+            <p class="modal-question" id="modalQuestion" hidden></p>
+            <ul class="modal-missing-list" id="modalMissingList" hidden></ul>
+            <div class="modal-actions">
+                <button class="primary-btn" id="modalPrimaryBtn" type="button">Continuar</button>
+                <button class="secondary-btn" id="modalSecondaryBtn" type="button" hidden>Quedarme aquí</button>
+            </div>
+        </article>
+    </div>
+
+    <script src="./config.js"></script>
+    <script src="./game.js"></script>
+</body>
+</html>
